@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import {
   validateAsset,
   validateLiability,
-  ASSET_CATEGORIES,
-  LIABILITY_TYPES,
+  ASSET_CATEGORIES_ARRAY,
+  LIABILITY_TYPES_ARRAY,
 } from '../../utils/validators';
 
 describe('validators', () => {
@@ -183,19 +183,20 @@ describe('validators', () => {
 
   describe('constants', () => {
     it('should have correct asset categories', () => {
-      expect(ASSET_CATEGORIES).toEqual([
+      expect(ASSET_CATEGORIES_ARRAY).toEqual([
         'Mutual Funds',
         'Gold',
         'Lending',
         'Land',
         'Stocks',
         'Real Estate',
+        'FD',
         'Other',
       ]);
     });
 
     it('should have correct liability types', () => {
-      expect(LIABILITY_TYPES).toEqual([
+      expect(LIABILITY_TYPES_ARRAY).toEqual([
         'Personal Loan',
         'Home Loan',
         'Car Loan',

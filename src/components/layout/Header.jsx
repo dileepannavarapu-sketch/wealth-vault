@@ -6,7 +6,9 @@ const Header = ({ activeTab, onTabChange, onAddAsset, onAddDebt }) => {
   const tabs = [
     { id: 'dashboard', label: 'Dashboard' },
     { id: 'assets', label: 'Assets' },
-    { id: 'liabilities', label: 'Liabilities' }
+    { id: 'liabilities', label: 'Liabilities' },
+    { id: 'analytics', label: 'Analytics' },
+    { id: 'goals', label: 'Goals' }
   ];
   
   return (

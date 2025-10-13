@@ -3,7 +3,7 @@ import Modal from '../common/Modal';
 import Input from '../common/Input';
 import Button from '../common/Button';
 import { validateLiability } from '../../utils/validators';
-import { LIABILITY_TYPES } from '../../utils/validators';
+import { LIABILITY_TYPES_ARRAY } from '../../utils/validators';
 
 const LiabilityModal = ({ isOpen, onClose, onSave, liability = null }) => {
   const [formData, setFormData] = useState({
@@ -110,7 +110,7 @@ const LiabilityModal = ({ isOpen, onClose, onSave, liability = null }) => {
             required
           >
             <option value="">Select Type</option>
-            {LIABILITY_TYPES.map(type => (
+            {LIABILITY_TYPES_ARRAY.map(type => (
               <option key={type} value={type}>
                 {type}
               </option>

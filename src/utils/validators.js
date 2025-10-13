@@ -1,3 +1,11 @@
+import {
+  ASSET_CATEGORIES,
+  LIABILITY_TYPES,
+  FORM_FIELDS,
+  INTEREST_RATE,
+  VALIDATION_MESSAGES,
+} from '../constants';
+
 /**
  * Validate asset data
  * @param {Object} asset - Asset object to validate
@@ -6,28 +14,83 @@
 export const validateAsset = (asset) => {
   const errors = {};
 
-  if (!asset.name || asset.name.trim() === '') {
-    errors.name = 'Asset name is required';
-  }
-
-  if (!asset.category || asset.category.trim() === '') {
-    errors.category = 'Category is required';
+  // Required field validations
+  if (!asset[FORM_FIELDS.NAME] || asset[FORM_FIELDS.NAME].trim() === '') {
+    errors[FORM_FIELDS.NAME] = VALIDATION_MESSAGES.REQUIRED.NAME;
   }
 
   if (
-    asset.invested === undefined ||
-    asset.invested === null ||
-    asset.invested < 0
+    !asset[FORM_FIELDS.CATEGORY] ||
+    asset[FORM_FIELDS.CATEGORY].trim() === ''
   ) {
-    errors.invested = 'Invested amount must be a positive number';
+    errors[FORM_FIELDS.CATEGORY] = VALIDATION_MESSAGES.REQUIRED.CATEGORY;
+  }
+
+  if (!asset[FORM_FIELDS.INVESTED] || asset[FORM_FIELDS.INVESTED] < 0) {
+    errors[FORM_FIELDS.INVESTED] = VALIDATION_MESSAGES.REQUIRED.INVESTED;
   }
 
   if (
-    asset.currentValue === undefined ||
-    asset.currentValue === null ||
-    asset.currentValue < 0
+    !asset[FORM_FIELDS.CURRENT_VALUE] ||
+    asset[FORM_FIELDS.CURRENT_VALUE] < 0
   ) {
-    errors.currentValue = 'Current value must be a positive number';
+    errors[FORM_FIELDS.CURRENT_VALUE] =
+      VALIDATION_MESSAGES.REQUIRED.CURRENT_VALUE;
+  }
+
+  // Interest-bearing asset validations (FD and Lending)
+  const isInterestBearingAsset =
+    asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.FD ||
+    asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.LENDING;
+
+  if (isInterestBearingAsset) {
+    if (
+      !asset[FORM_FIELDS.INTEREST_RATE] ||
+      asset[FORM_FIELDS.INTEREST_RATE] <= INTEREST_RATE.MIN
+    ) {
+      errors[FORM_FIELDS.INTEREST_RATE] =
+        VALIDATION_MESSAGES.DYNAMIC.INTEREST_RATE_REQUIRED(
+          asset[FORM_FIELDS.CATEGORY]
+        );
+    }
+
+    if (!asset[FORM_FIELDS.START_DATE]) {
+      errors[FORM_FIELDS.START_DATE] =
+        VALIDATION_MESSAGES.DYNAMIC.START_DATE_REQUIRED(
+          asset[FORM_FIELDS.CATEGORY]
+        );
+    } else {
+      const startDate = new Date(asset[FORM_FIELDS.START_DATE]);
+      const today = new Date();
+      if (startDate > today) {
+        errors[FORM_FIELDS.START_DATE] =
+          VALIDATION_MESSAGES.INVALID.START_DATE_FUTURE;
+      }
+    }
+
+    // FD-specific: Optional maturity date validation
+    if (
+      asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.FD &&
+      asset[FORM_FIELDS.MATURITY_DATE]
+    ) {
+      const startDate = new Date(asset[FORM_FIELDS.START_DATE]);
+      const maturityDate = new Date(asset[FORM_FIELDS.MATURITY_DATE]);
+      if (maturityDate <= startDate) {
+        errors[FORM_FIELDS.MATURITY_DATE] =
+          VALIDATION_MESSAGES.INVALID.MATURITY_DATE_BEFORE_START;
+      }
+    }
+
+    // Lending-specific: Tenure years validation
+    if (asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.LENDING) {
+      if (
+        !asset[FORM_FIELDS.TENURE_YEARS] ||
+        asset[FORM_FIELDS.TENURE_YEARS] <= 0
+      ) {
+        errors[FORM_FIELDS.TENURE_YEARS] =
+          'Tenure in years is required for lending and must be positive';
+      }
+    }
   }
 
   return {
@@ -44,44 +107,44 @@ export const validateAsset = (asset) => {
 export const validateLiability = (liability) => {
   const errors = {};
 
-  if (!liability.name || liability.name.trim() === '') {
-    errors.name = 'Liability name is required';
-  }
-
-  if (!liability.type || liability.type.trim() === '') {
-    errors.type = 'Type is required';
+  if (
+    !liability[FORM_FIELDS.NAME] ||
+    liability[FORM_FIELDS.NAME].trim() === ''
+  ) {
+    errors[FORM_FIELDS.NAME] = 'Liability name is required';
   }
 
   if (
-    liability.principal === undefined ||
-    liability.principal === null ||
-    liability.principal < 0
+    !liability[FORM_FIELDS.TYPE] ||
+    liability[FORM_FIELDS.TYPE].trim() === ''
   ) {
-    errors.principal = 'Principal amount must be a positive number';
+    errors[FORM_FIELDS.TYPE] = VALIDATION_MESSAGES.REQUIRED.TYPE;
   }
 
   if (
-    liability.outstanding === undefined ||
-    liability.outstanding === null ||
-    liability.outstanding < 0
+    !liability[FORM_FIELDS.PRINCIPAL] ||
+    liability[FORM_FIELDS.PRINCIPAL] < 0
   ) {
-    errors.outstanding = 'Outstanding amount must be a positive number';
+    errors[FORM_FIELDS.PRINCIPAL] = VALIDATION_MESSAGES.REQUIRED.PRINCIPAL;
   }
 
   if (
-    liability.interestRate !== undefined &&
-    liability.interestRate !== null &&
-    liability.interestRate < 0
+    !liability[FORM_FIELDS.OUTSTANDING] ||
+    liability[FORM_FIELDS.OUTSTANDING] < 0
   ) {
-    errors.interestRate = 'Interest rate must be a positive number';
+    errors[FORM_FIELDS.OUTSTANDING] = VALIDATION_MESSAGES.REQUIRED.OUTSTANDING;
   }
 
   if (
-    liability.emi !== undefined &&
-    liability.emi !== null &&
-    liability.emi < 0
+    liability[FORM_FIELDS.INTEREST_RATE] &&
+    liability[FORM_FIELDS.INTEREST_RATE] < 0
   ) {
-    errors.emi = 'EMI must be a positive number';
+    errors[FORM_FIELDS.INTEREST_RATE] =
+      'Interest rate must be a positive number';
+  }
+
+  if (liability[FORM_FIELDS.EMI] && liability[FORM_FIELDS.EMI] < 0) {
+    errors[FORM_FIELDS.EMI] = VALIDATION_MESSAGES.REQUIRED.EMI;
   }
 
   return {
@@ -91,25 +154,11 @@ export const validateLiability = (liability) => {
 };
 
 /**
- * Asset categories
+ * Asset categories array for form dropdowns
  */
-export const ASSET_CATEGORIES = [
-  'Mutual Funds',
-  'Gold',
-  'Lending',
-  'Land',
-  'Stocks',
-  'Real Estate',
-  'Other',
-];
+export const ASSET_CATEGORIES_ARRAY = Object.values(ASSET_CATEGORIES);
 
 /**
- * Liability types
+ * Liability types array for form dropdowns
  */
-export const LIABILITY_TYPES = [
-  'Personal Loan',
-  'Home Loan',
-  'Car Loan',
-  'Credit Card',
-  'Other',
-];
+export const LIABILITY_TYPES_ARRAY = Object.values(LIABILITY_TYPES);

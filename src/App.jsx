@@ -5,6 +5,8 @@ import Layout from './components/layout/Layout';
 import DashboardView from './components/dashboard/DashboardView';
 import AssetsView from './components/assets/AssetsView';
 import LiabilitiesView from './components/liabilities/LiabilitiesView';
+import AnalyticsView from './components/analytics/AnalyticsView';
+import GoalsView from './components/goals/GoalsView';
 import GlobalModals from './components/common/GlobalModals';
 
 const AppContent = () => {
@@ -64,6 +66,15 @@ const AppContent = () => {
             onDeleteLiability={deleteLiability}
           />
         );
+      case 'analytics':
+        return (
+          <AnalyticsView
+            assets={assets}
+            liabilities={liabilities}
+          />
+        );
+      case 'goals':
+        return <GoalsView />;
       default:
         return null;
     }
