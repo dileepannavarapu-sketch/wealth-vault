@@ -19,7 +19,7 @@ const Header = ({ activeTab, onTabChange, onAddAsset, onAddDebt }) => {
           <div className="logo-icon">
             <DollarSign size={24} />
           </div>
-          <h1 className="logo-text">WealthTracker</h1>
+          <h1 className="logo-text">Wealth Vault</h1>
         </div>
         
         {/* Action Buttons */}
