@@ -17,18 +17,12 @@ export const useGoals = () => {
         }
       }
     };
-
-    // Load goals on mount
     loadGoals();
-
-    // Listen for storage changes (when goals are updated from other tabs/components)
     const handleStorageChange = (e) => {
       if (e.key === GOALS_KEY) {
         loadGoals();
       }
     };
-
-    // Listen for custom goals update events (within same tab)
     const handleGoalsUpdate = () => {
       loadGoals();
     };
@@ -53,8 +47,6 @@ export const useGoals = () => {
     const updatedGoals = [...goals, newGoal];
     setGoals(updatedGoals);
     localStorage.setItem(GOALS_KEY, JSON.stringify(updatedGoals));
-
-    // Dispatch custom event to notify other components
     window.dispatchEvent(new CustomEvent('goalsUpdated'));
 
     return newGoal;
@@ -68,8 +60,6 @@ export const useGoals = () => {
     );
     setGoals(updatedGoals);
     localStorage.setItem(GOALS_KEY, JSON.stringify(updatedGoals));
-
-    // Dispatch custom event to notify other components
     window.dispatchEvent(new CustomEvent('goalsUpdated'));
   };
 
@@ -77,8 +67,6 @@ export const useGoals = () => {
     const updatedGoals = goals.filter((goal) => goal.id !== goalId);
     setGoals(updatedGoals);
     localStorage.setItem(GOALS_KEY, JSON.stringify(updatedGoals));
-
-    // Dispatch custom event to notify other components
     window.dispatchEvent(new CustomEvent('goalsUpdated'));
   };
 

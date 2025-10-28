@@ -1,8 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useGoals } from '../../hooks/useGoals';
-
-// Mock localStorage
 const localStorageMock = {
   getItem: vi.fn(),
   setItem: vi.fn(),
@@ -13,8 +11,6 @@ const localStorageMock = {
 Object.defineProperty(window, 'localStorage', {
   value: localStorageMock,
 });
-
-// Mock custom events
 const mockDispatchEvent = vi.fn();
 Object.defineProperty(window, 'dispatchEvent', {
   value: mockDispatchEvent,

@@ -25,8 +25,6 @@ export const useSnapshots = () => {
     const totalAssets = calculateTotalAssets(assets);
     const totalLiabilities = calculateTotalLiabilities(liabilities);
     const netWorth = totalAssets - totalLiabilities;
-
-    // Calculate category breakdown
     const assetsByCategory = {};
     const liabilitiesByType = {};
 
@@ -77,4 +75,3 @@ export const useSnapshots = () => {
     clearSnapshots,
   };
 };
-

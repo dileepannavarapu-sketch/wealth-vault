@@ -2,6 +2,7 @@ import React from 'react';
 import { Edit, Trash2 } from 'lucide-react';
 import Button from '../common/Button';
 import { formatCurrency, formatPercentage, calculateReturnPercentage } from '../../utils/calculations';
+import { getDynamicCurrentValue } from '../../utils/dynamicCalculations';
 
 const AssetTable = ({ assets, onEdit, onDelete }) => {
   if (!assets || assets.length === 0) {
@@ -31,7 +32,10 @@ const AssetTable = ({ assets, onEdit, onDelete }) => {
           </thead>
           <tbody>
             {assets.map((asset) => {
-              const returnPercentage = calculateReturnPercentage(asset.invested, asset.currentValue);
+
+              const displayCurrentValue = getDynamicCurrentValue(asset);
+              
+              const returnPercentage = calculateReturnPercentage(asset.invested, displayCurrentValue);
               const isPositive = returnPercentage >= 0;
               
               return (
@@ -39,7 +43,7 @@ const AssetTable = ({ assets, onEdit, onDelete }) => {
                   <td className="text-white font-medium">{asset.name}</td>
                   <td>{asset.category}</td>
                   <td className="numeric-white">{formatCurrency(asset.invested)}</td>
-                  <td className="numeric-white">{formatCurrency(asset.currentValue)}</td>
+                  <td className="numeric-white">{formatCurrency(displayCurrentValue)}</td>
                   <td className={`font-medium ${isPositive ? 'numeric-primary' : 'numeric-danger'}`}>
                     {formatPercentage(returnPercentage)}
                   </td>

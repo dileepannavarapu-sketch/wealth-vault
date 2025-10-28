@@ -1,8 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import AssetTable from '../../components/assets/AssetTable';
-
-// Mock the lucide-react icons
 vi.mock('lucide-react', () => ({
   Edit: () => <div data-testid="edit-icon">✏️</div>,
   Trash2: () => <div data-testid="trash-icon">🗑️</div>
@@ -51,10 +49,8 @@ describe('AssetTable Component', () => {
 
   it('calculates and displays returns correctly', () => {
     render(<AssetTable {...defaultProps} />);
-    
-    // Positive return (20%)
     expect(screen.getByText('20.00%')).toBeInTheDocument();
-    // Negative return (-10%)
+
     expect(screen.getByText('-10.00%')).toBeInTheDocument();
   });
 

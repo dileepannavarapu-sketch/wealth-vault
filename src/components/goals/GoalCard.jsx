@@ -1,10 +1,10 @@
 import React from 'react';
 import { useGoals } from '../../hooks/useGoals';
-import { useModal } from '../../context/ModalContext';
+import { useOpenModal } from '../../stores/modalStore';
 
 const GoalCard = ({ goal, status, statusColor, statusText, icon }) => {
   const { updateGoal, deleteGoal } = useGoals();
-  const { openModal } = useModal();
+  const openModal = useOpenModal();
 
   const progress = (goal.currentAmount / goal.targetAmount) * 100;
   const monthsRemaining = Math.max(0, Math.ceil((new Date(goal.targetDate) - new Date()) / (1000 * 60 * 60 * 24 * 30)));

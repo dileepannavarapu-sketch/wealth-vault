@@ -36,8 +36,6 @@ describe('FD Calculations', () => {
 
     it('should calculate 1 year FD correctly', () => {
       const result = calculateFDValue(100000, 7.5, '2024-01-01', '2025-01-01');
-
-      // 100000 * (1 + 0.075)^1 = 107500 (approximately)
       expect(result.maturityAmount).toBeGreaterThan(107000);
       expect(result.maturityAmount).toBeLessThan(108000);
       expect(result.interestEarned).toBeGreaterThan(7000);

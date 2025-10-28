@@ -5,8 +5,6 @@ import {
   useAssets,
   useLiabilities,
 } from '../../hooks/useLocalStorage';
-
-// Mock localStorage
 const localStorageMock = {
   getItem: vi.fn(),
   setItem: vi.fn(),
@@ -121,8 +119,6 @@ describe('useAssets Hook', () => {
 
   it('updates existing asset', () => {
     const { result } = renderHook(() => useAssets());
-
-    // First add an asset
     act(() => {
       result.current.addAsset({
         name: 'Test Asset',
@@ -145,8 +141,6 @@ describe('useAssets Hook', () => {
 
   it('deletes asset', () => {
     const { result } = renderHook(() => useAssets());
-
-    // First add an asset
     act(() => {
       result.current.addAsset({
         name: 'Test Asset',
@@ -169,8 +163,6 @@ describe('useAssets Hook', () => {
 
   it('gets asset by id', () => {
     const { result } = renderHook(() => useAssets());
-
-    // First add an asset
     act(() => {
       result.current.addAsset({
         name: 'Test Asset',
@@ -226,8 +218,6 @@ describe('useLiabilities Hook', () => {
 
   it('updates existing liability', () => {
     const { result } = renderHook(() => useLiabilities());
-
-    // First add a liability
     act(() => {
       result.current.addLiability({
         name: 'Test Loan',
@@ -250,8 +240,6 @@ describe('useLiabilities Hook', () => {
 
   it('deletes liability', () => {
     const { result } = renderHook(() => useLiabilities());
-
-    // First add a liability
     act(() => {
       result.current.addLiability({
         name: 'Test Loan',

@@ -1,3 +1,4 @@
+
 import React, { useMemo } from 'react';
 import { calculateMonthlyInsights } from '../../utils/trendCalculations';
 
@@ -106,4 +107,3 @@ const MonthlyInsights = ({ assets, liabilities }) => {
 };
 
 export default MonthlyInsights;
-

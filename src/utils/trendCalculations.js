@@ -29,8 +29,6 @@ export const calculateCategoryReturns = (assets) => {
     categoryData[category].totalCurrent += asset.currentValue || 0;
     categoryData[category].count += 1;
   });
-
-  // Calculate return percentage for each category
   Object.keys(categoryData).forEach((category) => {
     const data = categoryData[category];
     const returnAmount = data.totalCurrent - data.totalInvested;
@@ -52,11 +50,7 @@ export const calculateMonthlyInsights = (assets, liabilities) => {
   const totalAssets = calculateTotalAssets(assets);
   const totalLiabilities = calculateTotalLiabilities(liabilities);
   const netWorth = totalAssets - totalLiabilities;
-
-  // Calculate category returns
   const categoryReturns = calculateCategoryReturns(assets);
-
-  // Find best performer
   const bestPerformer = Object.entries(categoryReturns).reduce(
     (best, [category, data]) => {
       return data.returnPercentage > best.returnPercentage
@@ -65,8 +59,6 @@ export const calculateMonthlyInsights = (assets, liabilities) => {
     },
     { category: 'N/A', returnPercentage: 0 }
   );
-
-  // Calculate monthly growth (simplified - would need historical data for accurate calculation)
   const monthlyGrowth = 0; // Placeholder - would need previous month's data
   const monthlyChange = 0; // Placeholder - would need previous month's data
 
@@ -138,8 +130,6 @@ export const calculateDiversification = (assets) => {
   });
 
   const categories = Object.keys(categoryValues).length;
-
-  // Calculate concentration (largest category percentage)
   const maxCategoryValue = Math.max(...Object.values(categoryValues));
   const concentration =
     totalValue > 0 ? (maxCategoryValue / totalValue) * 100 : 0;

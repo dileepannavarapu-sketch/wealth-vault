@@ -1,14 +1,19 @@
 import React from 'react';
-import { useModal } from '../../context/ModalContext';
-import { useWealth } from '../../context/WealthContext';
+import { useActiveModal, useModalData, useCloseModal } from '../../stores/modalStore';
+import { useAddAsset, useUpdateAsset, useAddLiability, useUpdateLiability } from '../../stores/wealthStore';
 import { useGoals } from '../../hooks/useGoals';
 import AssetModal from '../assets/AssetModal';
 import LiabilityModal from '../liabilities/LiabilityModal';
 import GoalModal from '../goals/GoalModal';
 
 const GlobalModals = () => {
-  const { activeModal, modalData, closeModal } = useModal();
-  const { addAsset, updateAsset, addLiability, updateLiability } = useWealth();
+  const activeModal = useActiveModal();
+  const modalData = useModalData();
+  const closeModal = useCloseModal();
+  const addAsset = useAddAsset();
+  const updateAsset = useUpdateAsset();
+  const addLiability = useAddLiability();
+  const updateLiability = useUpdateLiability();
   const { addGoal, updateGoal } = useGoals();
 
   const handleSaveAsset = (assetData) => {

@@ -1,8 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useSnapshots } from '../../hooks/useSnapshots';
-
-// Mock localStorage
 const localStorageMock = {
   getItem: vi.fn(),
   setItem: vi.fn(),
@@ -141,4 +139,3 @@ describe('useSnapshots', () => {
     expect(savedSnapshot.liabilitiesByType['Credit Card']).toBe(25000);
   });
 });
-

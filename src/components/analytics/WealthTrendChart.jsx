@@ -151,4 +151,3 @@ const WealthTrendChart = ({ assets, liabilities }) => {
 };
 
 export default WealthTrendChart;
-

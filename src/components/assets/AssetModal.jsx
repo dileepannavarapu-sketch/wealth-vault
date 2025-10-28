@@ -57,8 +57,6 @@ const AssetModal = ({ isOpen, onClose, onSave, asset = null }) => {
     };
     
     setFormData(newFormData);
-    
-    // Auto-calculate current value for FD and Lending
     if (name === 'invested' || name === 'interestRate' || name === 'startDate') {
       if ((newFormData.category === ASSET_CATEGORIES.FD || newFormData.category === ASSET_CATEGORIES.LENDING) && 
           newFormData.invested && 
@@ -80,8 +78,6 @@ const AssetModal = ({ isOpen, onClose, onSave, asset = null }) => {
         }
       }
     }
-    
-    // Clear error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({
         ...prev,
@@ -96,7 +92,9 @@ const AssetModal = ({ isOpen, onClose, onSave, asset = null }) => {
     const dataToValidate = {
       ...formData,
       invested: parseFloat(formData.invested) || 0,
-      currentValue: parseFloat(formData.currentValue) || 0
+      currentValue: parseFloat(formData.currentValue) || 0,
+      interestRate: parseFloat(formData.interestRate) || 0,
+      tenureYears: parseFloat(formData.tenureYears) || 0
     };
     
     const validation = validateAsset(dataToValidate);
@@ -168,6 +166,9 @@ const AssetModal = ({ isOpen, onClose, onSave, asset = null }) => {
                 min="0"
                 max={formData.category === ASSET_CATEGORIES.LENDING ? "50" : "20"}
                 step="0.01"
+                title={formData.category === ASSET_CATEGORIES.LENDING ? 
+                  "Interest rate must be between 0% and 50%" : 
+                  "Interest rate must be between 0% and 20%"}
                 required
               />
               {errors.interestRate && (
@@ -186,6 +187,7 @@ const AssetModal = ({ isOpen, onClose, onSave, asset = null }) => {
                 onChange={handleChange}
                 className="form-input"
                 max={new Date().toISOString().split('T')[0]}
+                title="Start date cannot be in the future"
                 required
               />
               {errors.startDate && (
@@ -206,6 +208,7 @@ const AssetModal = ({ isOpen, onClose, onSave, asset = null }) => {
                   onChange={handleChange}
                   className="form-input"
                   min={formData.startDate}
+                  title="Maturity date must be after start date"
                 />
                 {errors.maturityDate && (
                   <p className="form-error">{errors.maturityDate}</p>
@@ -227,8 +230,8 @@ const AssetModal = ({ isOpen, onClose, onSave, asset = null }) => {
                   className="form-input"
                   placeholder="2"
                   min="0.1"
-                  max="10"
                   step="0.1"
+                  title="Tenure must be at least 0.1 years"
                   required
                 />
                 {errors.tenureYears && (
@@ -247,8 +250,9 @@ const AssetModal = ({ isOpen, onClose, onSave, asset = null }) => {
           onChange={handleChange}
           error={errors.invested}
           placeholder="100000"
-          min="0"
+          min="1"
           step="0.01"
+          title="Invested amount must be at least ₹1"
           required
         />
         
@@ -262,6 +266,7 @@ const AssetModal = ({ isOpen, onClose, onSave, asset = null }) => {
           placeholder={(formData.category === 'FD' || formData.category === 'Lending') ? "Auto-calculated based on interest rate" : "120000"}
           min="0"
           step="0.01"
+          title="Current value must be at least ₹0"
           required
           disabled={(formData.category === 'FD' || formData.category === 'Lending') && formData.interestRate && formData.startDate}
         />

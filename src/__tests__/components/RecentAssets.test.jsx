@@ -1,8 +1,7 @@
+
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import RecentAssets from '../../components/dashboard/RecentAssets';
-
-// Mock the lucide-react icons
 vi.mock('lucide-react', () => ({
   TrendingUp: () => <div data-testid="trending-up">↗</div>,
   TrendingDown: () => <div data-testid="trending-down">↘</div>,
@@ -59,23 +58,17 @@ describe('RecentAssets Component', () => {
 
   it('calculates and displays returns correctly', () => {
     render(<RecentAssets assets={mockAssets} />);
-    
-    // Positive return (20%)
     expect(screen.getByText('20.00%')).toBeInTheDocument();
-    // Negative return (-10%)
+
     expect(screen.getByText('-10.00%')).toBeInTheDocument();
-    // Positive return (25%)
+
     expect(screen.getByText('25.00%')).toBeInTheDocument();
   });
 
   it('applies correct colors for returns', () => {
     render(<RecentAssets assets={mockAssets} />);
-    
-    // Check for positive return (green)
     const positiveReturn = screen.getByText('20.00%');
     expect(positiveReturn).toHaveClass('numeric-primary');
-    
-    // Check for negative return (red)
     const negativeReturn = screen.getByText('-10.00%');
     expect(negativeReturn).toHaveClass('numeric-danger');
   });
@@ -91,10 +84,8 @@ describe('RecentAssets Component', () => {
     }));
     
     render(<RecentAssets assets={manyAssets} />);
-    
-    // Should only show 5 assets
     const assetRows = screen.getAllByRole('row');
-    // Header row + 5 asset rows = 6 total rows
+
     expect(assetRows).toHaveLength(6);
   });
 

@@ -1,8 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import AnalyticsView from '../../../components/analytics/AnalyticsView';
-
-// Mock the child components
 vi.mock('../../../components/analytics/WealthTrendChart', () => ({
   default: ({ assets, liabilities }) => (
     <div data-testid="wealth-trend-chart">
@@ -79,4 +77,3 @@ describe('AnalyticsView', () => {
     expect(container.querySelector('.chart-section')).toBeInTheDocument();
   });
 });
-

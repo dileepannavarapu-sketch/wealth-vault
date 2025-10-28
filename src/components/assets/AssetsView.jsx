@@ -1,9 +1,9 @@
 import React from 'react';
-import { useModal } from '../../context/ModalContext';
+import { useOpenModal } from '../../stores/modalStore';
 import AssetTable from './AssetTable';
 
 const AssetsView = ({ assets, onAddAsset, onUpdateAsset, onDeleteAsset }) => {
-  const { openModal } = useModal();
+  const openModal = useOpenModal();
   
   const handleEditAsset = (asset) => {
     openModal('asset', asset);

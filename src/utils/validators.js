@@ -13,8 +13,6 @@ import {
  */
 export const validateAsset = (asset) => {
   const errors = {};
-
-  // Required field validations
   if (!asset[FORM_FIELDS.NAME] || asset[FORM_FIELDS.NAME].trim() === '') {
     errors[FORM_FIELDS.NAME] = VALIDATION_MESSAGES.REQUIRED.NAME;
   }
@@ -25,25 +23,23 @@ export const validateAsset = (asset) => {
   ) {
     errors[FORM_FIELDS.CATEGORY] = VALIDATION_MESSAGES.REQUIRED.CATEGORY;
   }
-
-  if (!asset[FORM_FIELDS.INVESTED] || asset[FORM_FIELDS.INVESTED] < 0) {
-    errors[FORM_FIELDS.INVESTED] = VALIDATION_MESSAGES.REQUIRED.INVESTED;
+  if (!asset[FORM_FIELDS.INVESTED] || asset[FORM_FIELDS.INVESTED] < 1) {
+    errors[FORM_FIELDS.INVESTED] =
+      VALIDATION_MESSAGES.INVALID.INVESTED_AMOUNT_TOO_LOW;
   }
-
   if (
     !asset[FORM_FIELDS.CURRENT_VALUE] ||
     asset[FORM_FIELDS.CURRENT_VALUE] < 0
   ) {
     errors[FORM_FIELDS.CURRENT_VALUE] =
-      VALIDATION_MESSAGES.REQUIRED.CURRENT_VALUE;
+      VALIDATION_MESSAGES.INVALID.CURRENT_VALUE_TOO_LOW;
   }
-
-  // Interest-bearing asset validations (FD and Lending)
   const isInterestBearingAsset =
     asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.FD ||
     asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.LENDING;
 
   if (isInterestBearingAsset) {
+
     if (
       !asset[FORM_FIELDS.INTEREST_RATE] ||
       asset[FORM_FIELDS.INTEREST_RATE] <= INTEREST_RATE.MIN
@@ -52,8 +48,24 @@ export const validateAsset = (asset) => {
         VALIDATION_MESSAGES.DYNAMIC.INTEREST_RATE_REQUIRED(
           asset[FORM_FIELDS.CATEGORY]
         );
-    }
+    } else {
 
+      if (
+        asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.FD &&
+        asset[FORM_FIELDS.INTEREST_RATE] > 20
+      ) {
+        errors[FORM_FIELDS.INTEREST_RATE] =
+          VALIDATION_MESSAGES.INVALID.INTEREST_RATE_RANGE;
+      }
+
+      if (
+        asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.LENDING &&
+        asset[FORM_FIELDS.INTEREST_RATE] > 50
+      ) {
+        errors[FORM_FIELDS.INTEREST_RATE] =
+          VALIDATION_MESSAGES.INVALID.INTEREST_RATE_TOO_HIGH;
+      }
+    }
     if (!asset[FORM_FIELDS.START_DATE]) {
       errors[FORM_FIELDS.START_DATE] =
         VALIDATION_MESSAGES.DYNAMIC.START_DATE_REQUIRED(
@@ -67,28 +79,25 @@ export const validateAsset = (asset) => {
           VALIDATION_MESSAGES.INVALID.START_DATE_FUTURE;
       }
     }
-
-    // FD-specific: Optional maturity date validation
     if (
       asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.FD &&
       asset[FORM_FIELDS.MATURITY_DATE]
     ) {
       const startDate = new Date(asset[FORM_FIELDS.START_DATE]);
       const maturityDate = new Date(asset[FORM_FIELDS.MATURITY_DATE]);
+      const today = new Date();
       if (maturityDate <= startDate) {
         errors[FORM_FIELDS.MATURITY_DATE] =
           VALIDATION_MESSAGES.INVALID.MATURITY_DATE_BEFORE_START;
       }
     }
-
-    // Lending-specific: Tenure years validation
     if (asset[FORM_FIELDS.CATEGORY] === ASSET_CATEGORIES.LENDING) {
       if (
         !asset[FORM_FIELDS.TENURE_YEARS] ||
-        asset[FORM_FIELDS.TENURE_YEARS] <= 0
+        asset[FORM_FIELDS.TENURE_YEARS] < 0.1
       ) {
         errors[FORM_FIELDS.TENURE_YEARS] =
-          'Tenure in years is required for lending and must be positive';
+          VALIDATION_MESSAGES.INVALID.TENURE_TOO_SHORT;
       }
     }
   }

@@ -104,7 +104,7 @@ describe('trendCalculations', () => {
   describe('calculateWealthTrend', () => {
     it('filters snapshots by time period', () => {
       const result = calculateWealthTrend(mockSnapshots, '6M');
-      // The function filters by date, so we need to check if any snapshots are within 6 months
+
       expect(result).toBeDefined();
       if (result.length > 0) {
         expect(result[0]).toHaveProperty('date');

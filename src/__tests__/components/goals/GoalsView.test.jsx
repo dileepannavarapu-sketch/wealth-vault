@@ -1,8 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import GoalsView from '../../../components/goals/GoalsView';
-
-// Mock the hooks
 vi.mock('../../../hooks/useGoals', () => ({
   useGoals: () => ({
     goals: [
@@ -30,13 +28,9 @@ vi.mock('../../../hooks/useGoals', () => ({
   })
 }));
 
-vi.mock('../../../context/ModalContext', () => ({
-  useModal: () => ({
-    openModal: vi.fn()
-  })
+vi.mock('../../../stores/modalStore', () => ({
+  useOpenModal: () => vi.fn()
 }));
-
-// Mock the child components
 vi.mock('../../../components/goals/GoalCard', () => ({
   default: ({ goal, status, statusColor, statusText, icon }) => (
     <div data-testid={`goal-card-${goal.id}`}>
@@ -84,6 +78,3 @@ describe('GoalsView', () => {
     expect(container.querySelector('.goals-grid')).toBeInTheDocument();
   });
 });
-
-// Note: Empty goals test is skipped as it requires complex mocking
-// The empty state functionality is tested in the component itself

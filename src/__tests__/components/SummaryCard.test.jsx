@@ -1,8 +1,7 @@
+
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import SummaryCard from '../../components/dashboard/SummaryCard';
-
-// Mock the lucide-react icons
 vi.mock('lucide-react', () => ({
   TrendingUp: () => <div data-testid="trending-up">↗</div>,
   TrendingDown: () => <div data-testid="trending-down">↘</div>,
@@ -37,8 +36,6 @@ describe('SummaryCard Component', () => {
     render(<SummaryCard {...defaultProps} type="networth" />);
     expect(screen.getByTestId('rotate-ccw')).toBeInTheDocument();
   });
-
-  // CSS class test removed as it's not critical for functionality
 
   it('formats currency correctly', () => {
     render(<SummaryCard {...defaultProps} value={1234567} />);

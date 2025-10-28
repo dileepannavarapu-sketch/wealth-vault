@@ -1,8 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import Modal from '../../components/common/Modal';
-
-// Mock the X icon component
 vi.mock('lucide-react', () => ({
   X: () => <div data-testid="close-icon">X</div>
 }));

@@ -1,3 +1,4 @@
+
 import React from 'react';
 import WealthTrendChart from './WealthTrendChart';
 import CategoryPerformanceChart from './CategoryPerformanceChart';
@@ -32,4 +33,3 @@ const AnalyticsView = ({ assets, liabilities }) => {
 };
 
 export default AnalyticsView;
-

@@ -1,3 +1,4 @@
+
 import React, { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { calculateCategoryReturns } from '../../utils/trendCalculations';
@@ -122,4 +123,3 @@ const CategoryPerformanceChart = ({ assets }) => {
 };
 
 export default CategoryPerformanceChart;
-

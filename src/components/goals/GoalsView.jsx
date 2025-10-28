@@ -3,11 +3,11 @@ import GoalCard from './GoalCard';
 import GoalModal from './GoalModal';
 import Button from '../common/Button';
 import { useGoals } from '../../hooks/useGoals';
-import { useModal } from '../../context/ModalContext';
+import { useOpenModal } from '../../stores/modalStore';
 
 const GoalsView = () => {
   const { goals } = useGoals();
-  const { openModal } = useModal();
+  const openModal = useOpenModal();
 
   const handleAddGoal = () => {
     openModal('goal');

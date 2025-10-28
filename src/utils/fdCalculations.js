@@ -1,4 +1,4 @@
-import { ASSET_CATEGORIES, FINANCIAL } from '../constants';
+import { ASSET_CATEGORIES, FINANCIAL } from '../constants/index.js';
 
 /**
  * Fixed Deposit (FD) calculation utilities
@@ -20,8 +20,6 @@ export const calculateFDValue = (
 ) => {
   const start = new Date(startDate);
   const end = new Date(endDate);
-
-  // Calculate time difference in years
   const timeDiff = end.getTime() - start.getTime();
   const years = timeDiff / (1000 * 60 * 60 * 24 * FINANCIAL.DAYS_PER_YEAR); // Account for leap years
 
@@ -32,11 +30,7 @@ export const calculateFDValue = (
       years: 0,
     };
   }
-
-  // Convert percentage to decimal
   const rate = interestRate / 100;
-
-  // Calculate compound interest: A = P(1 + r)^t
   const maturityAmount = principal * Math.pow(1 + rate, years);
   const interestEarned = maturityAmount - principal;
 
@@ -74,8 +68,6 @@ export const getFDCurrentValue = (
   if (!principal || !interestRate || !startDate) {
     return asset.currentValue || 0;
   }
-
-  // For lending with tenure years, calculate maturity date
   let endDate = asOfDate;
   if (asset.category === ASSET_CATEGORIES.LENDING && tenureYears) {
     const start = new Date(startDate);
@@ -149,8 +141,6 @@ export const calculateEffectiveRate = (
     (1000 * 60 * 60 * 24 * FINANCIAL.DAYS_PER_YEAR);
 
   if (years <= 0) return 0;
-
-  // A = P(1 + r)^t => r = (A/P)^(1/t) - 1
   const rate = Math.pow(maturityAmount / principal, 1 / years) - 1;
   return rate * 100; // Convert to percentage
 };

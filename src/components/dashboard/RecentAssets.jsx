@@ -1,5 +1,6 @@
 import React from 'react';
 import { formatCurrency, formatPercentage, calculateReturnPercentage } from '../../utils/calculations';
+import { getDynamicCurrentValue } from '../../utils/dynamicCalculations';
 
 const RecentAssets = ({ assets }) => {
   if (!assets || assets.length === 0) {
@@ -10,8 +11,6 @@ const RecentAssets = ({ assets }) => {
       </div>
     );
   }
-
-  // Sort by creation date (most recent first) and take first 5
   const recentAssets = [...assets]
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
     .slice(0, 5);
@@ -32,14 +31,17 @@ const RecentAssets = ({ assets }) => {
           </thead>
           <tbody>
             {recentAssets.map((asset) => {
-              const returnPercentage = calculateReturnPercentage(asset.invested, asset.currentValue);
+
+              const displayCurrentValue = getDynamicCurrentValue(asset);
+              
+              const returnPercentage = calculateReturnPercentage(asset.invested, displayCurrentValue);
               const isPositive = returnPercentage >= 0;
               
               return (
                 <tr key={asset.id}>
                   <td className="text-white font-medium">{asset.name}</td>
                   <td>{asset.category || '-'}</td>
-                  <td className="numeric-white">{formatCurrency(asset.currentValue)}</td>
+                  <td className="numeric-white">{formatCurrency(displayCurrentValue)}</td>
                   <td className={`font-medium ${isPositive ? 'numeric-primary' : 'numeric-danger'}`}>
                     {formatPercentage(returnPercentage)}
                   </td>

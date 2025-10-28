@@ -35,7 +35,7 @@ const GoalModal = ({ isOpen, onClose, onSave, goal }) => {
   useEffect(() => {
     if (isOpen) {
       if (goal) {
-        // Editing existing goal
+
         setFormData({
           name: goal.name || '',
           category: goal.category || '',
@@ -46,7 +46,7 @@ const GoalModal = ({ isOpen, onClose, onSave, goal }) => {
           notes: goal.notes || ''
         });
       } else {
-        // Adding new goal
+
         setFormData({
           name: '',
           category: '',
@@ -67,8 +67,6 @@ const GoalModal = ({ isOpen, onClose, onSave, goal }) => {
       ...prev,
       [name]: value
     }));
-
-    // Clear error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({
         ...prev,

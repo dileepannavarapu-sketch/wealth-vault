@@ -1,9 +1,9 @@
 import React from 'react';
-import { useModal } from '../../context/ModalContext';
+import { useOpenModal } from '../../stores/modalStore';
 import LiabilityTable from './LiabilityTable';
 
 const LiabilitiesView = ({ liabilities, onAddLiability, onUpdateLiability, onDeleteLiability }) => {
-  const { openModal } = useModal();
+  const openModal = useOpenModal();
   
   const handleEditLiability = (liability) => {
     openModal('liability', liability);

@@ -54,7 +54,7 @@ describe('validators', () => {
       const result = validateAsset(asset);
       expect(result.isValid).toBe(false);
       expect(result.errors.invested).toBe(
-        'Invested amount must be a positive number'
+        'Invested amount must be at least ₹1'
       );
     });
 
@@ -68,7 +68,7 @@ describe('validators', () => {
       const result = validateAsset(asset);
       expect(result.isValid).toBe(false);
       expect(result.errors.currentValue).toBe(
-        'Current value must be a positive number'
+        'Current value must be at least ₹0'
       );
     });
 

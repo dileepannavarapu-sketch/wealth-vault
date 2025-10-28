@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { WealthProvider, useWealth } from './context/WealthContext';
-import { ModalProvider, useModal } from './context/ModalContext';
+import { useAssets, useLiabilities, useAddAsset, useUpdateAsset, useDeleteAsset, useAddLiability, useUpdateLiability, useDeleteLiability } from './stores/wealthStore';
+import { useOpenModal } from './stores/modalStore';
+import { useWealthCalculations } from './hooks/useWealthCalculations';
 import Layout from './components/layout/Layout';
 import DashboardView from './components/dashboard/DashboardView';
 import AssetsView from './components/assets/AssetsView';
@@ -11,22 +12,18 @@ import GlobalModals from './components/common/GlobalModals';
 
 const AppContent = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
-  const { openModal } = useModal();
+  const openModal = useOpenModal();
   
-  const {
-    assets,
-    liabilities,
-    addAsset,
-    updateAsset,
-    deleteAsset,
-    addLiability,
-    updateLiability,
-    deleteLiability,
-    totalAssets,
-    totalLiabilities,
-    netWorth,
-    assetAllocation
-  } = useWealth();
+  const assets = useAssets();
+  const liabilities = useLiabilities();
+  const addAsset = useAddAsset();
+  const updateAsset = useUpdateAsset();
+  const deleteAsset = useDeleteAsset();
+  const addLiability = useAddLiability();
+  const updateLiability = useUpdateLiability();
+  const deleteLiability = useDeleteLiability();
+  
+  const { totalAssets, totalLiabilities, netWorth, assetAllocation } = useWealthCalculations();
   
   const handleAddAsset = () => {
     openModal('asset');
@@ -94,13 +91,7 @@ const AppContent = () => {
 };
 
 const App = () => {
-  return (
-    <WealthProvider>
-      <ModalProvider>
-        <AppContent />
-      </ModalProvider>
-    </WealthProvider>
-  );
+  return <AppContent />;
 };
 
 export default App;
