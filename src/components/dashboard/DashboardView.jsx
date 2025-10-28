@@ -1,4 +1,4 @@
-import React from 'react';
+
 import SummaryCard from './SummaryCard';
 import AssetAllocationChart from './AssetAllocationChart';
 import RecentAssets from './RecentAssets';

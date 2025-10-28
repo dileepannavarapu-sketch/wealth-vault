@@ -1,5 +1,3 @@
-
-import React from 'react';
 import WealthTrendChart from './WealthTrendChart';
 import CategoryPerformanceChart from './CategoryPerformanceChart';
 import MonthlyInsights from './MonthlyInsights';

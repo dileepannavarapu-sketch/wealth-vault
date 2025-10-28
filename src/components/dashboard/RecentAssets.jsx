@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { formatCurrency, formatPercentage, calculateReturnPercentage } from '../../utils/calculations';
 import { getDynamicCurrentValue } from '../../utils/dynamicCalculations';
 

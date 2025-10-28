@@ -1,6 +1,5 @@
-import React from 'react';
+
 import { Edit, Trash2 } from 'lucide-react';
-import Button from '../common/Button';
 import { formatCurrency, formatPercentage, calculateReturnPercentage } from '../../utils/calculations';
 import { getDynamicCurrentValue } from '../../utils/dynamicCalculations';
 

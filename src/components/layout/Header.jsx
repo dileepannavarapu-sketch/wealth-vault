@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { DollarSign, Plus } from 'lucide-react';
 import Button from '../common/Button';
 

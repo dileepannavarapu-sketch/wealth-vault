@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { TrendingUp, TrendingDown, RotateCcw } from 'lucide-react';
 import { formatCurrency } from '../../utils/calculations';
 

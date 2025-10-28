@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { useOpenModal } from '../../stores/modalStore';
 import AssetTable from './AssetTable';
 

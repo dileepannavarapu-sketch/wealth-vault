@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useAssets, useLiabilities, useAddAsset, useUpdateAsset, useDeleteAsset, useAddLiability, useUpdateLiability, useDeleteLiability } from './stores/wealthStore';
 import { useOpenModal } from './stores/modalStore';
 import { useWealthCalculations } from './hooks/useWealthCalculations';

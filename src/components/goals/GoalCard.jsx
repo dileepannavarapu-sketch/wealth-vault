@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { useGoals } from '../../hooks/useGoals';
 import { useOpenModal } from '../../stores/modalStore';
 

@@ -1,4 +1,4 @@
-import React from 'react';
+
 import GoalCard from './GoalCard';
 import GoalModal from './GoalModal';
 import Button from '../common/Button';

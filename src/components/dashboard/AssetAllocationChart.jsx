@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { formatPercentage } from '../../utils/calculations';
 
 const AssetAllocationChart = ({ assetAllocation }) => {
